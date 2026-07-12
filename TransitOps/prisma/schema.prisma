@@ -54,6 +54,8 @@ model User {
   role         Role     @default(FLEET_MANAGER)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  adminOtpChallenges AdminOtpChallenge[]
 }
 
 model Vehicle {
@@ -154,4 +156,17 @@ model Expense {
   notes     String?
 
   createdAt DateTime @default(now())
+}
+
+model AdminOtpChallenge {
+  id           String    @id @default(uuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id])
+  codeHash     String
+  expiresAt    DateTime
+  verifiedAt   DateTime?
+  attemptCount Int       @default(0)
+  createdAt    DateTime  @default(now())
+
+  @@index([userId])
 }
